@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haunted Diary – TikTok connect</title>
+<body style="font-family:sans-serif;background:#111;color:#eee;padding:24px;max-width:640px;margin:auto">
+<h2>เชื่อมบัญชี TikTok</h2>
+<p id="msg">กำลังอ่านรหัส…</p>
+<textarea id="code" readonly style="width:100%;height:90px;font-size:16px;display:none"></textarea>
+<p style="color:#aaa">รหัสนี้ใช้ได้ครั้งเดียวและหมดอายุในไม่กี่นาที ใช้ไม่ได้ถ้าไม่มี client secret</p>
+<script>
+const q = new URLSearchParams(location.search);
+const code = q.get('code'), err = q.get('error');
+const m = document.getElementById('msg'), t = document.getElementById('code');
+if (code) { m.textContent = 'สำเร็จ คัดลอกรหัสด้านล่างไปให้ Claude ภายใน 5 นาที'; t.style.display = 'block'; t.value = code; t.select(); }
+else m.textContent = err ? 'ไม่สำเร็จ: ' + err + ' ' + (q.get('error_description') || '') : 'ไม่พบรหัสในลิงก์';
+</script></body>
